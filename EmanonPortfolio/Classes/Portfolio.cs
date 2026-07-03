@@ -6,7 +6,11 @@
 //   2025-06-26/001: Nieuw. (Sofie)
 //   ---------------------------------------------------------------------------------------------------------
 
+using System.Text.RegularExpressions;
+using System.Transactions;
+
 namespace Emanon_Portfolio.Classes
+  
 {
     public class Portfolio
     {
@@ -29,10 +33,17 @@ namespace Emanon_Portfolio.Classes
         {
             get
             {
-                #warning Implementeer dit kenmerk
-                return 0;
+                int totaal = 0;
+
+                foreach (Transaction t in Transactions)
+                {
+                    totaal = totaal + t.NumberShares;
+                }
+
+                return totaal;
             }
         }
+        
 
 
         // ---------------------------------------------------------------------------------------------------
@@ -44,8 +55,20 @@ namespace Emanon_Portfolio.Classes
         // ---------------------------------------------------------------------------------------------------
         public decimal TotalValue(int? pNumberDecimals = 2)
         {
-            #warning Implementeer deze methode
-            return 0m;
+            decimal totaal = 0;
+
+            foreach (Transaction t in Transactions)
+            {
+                totaal = totaal + (t.NumberShares * t.SharesRate);
+            }
+
+            if (pNumberDecimals != null)
+            {
+                totaal = Math.Round(totaal, (int)pNumberDecimals);
+            }
+
+            return totaal;
+
         }
 
 
@@ -59,8 +82,20 @@ namespace Emanon_Portfolio.Classes
         public int NumberOnDate(DateTime pSelectionDate
                               , List<Constants.ShareType>? pShareTypes = null)
         {
-            #warning Implementeer deze methode
-            return 0;
+            int totaal = 0;
+
+            foreach (Transaction t in Transactions)
+            {
+                if (t.TransactionDate <= pSelectionDate)
+                {
+                    if (pShareTypes == null || pShareTypes.Contains(t.ShareType))
+                    {
+                        totaal = totaal + t.NumberShares;
+                    }
+                }
+            }
+
+            return totaal;
         }
 
 
@@ -77,8 +112,25 @@ namespace Emanon_Portfolio.Classes
                                  , int? pNumberDecimals = 2
                                  , List<Constants.ShareType>? pShareTypes = null)
         {
-            #warning Implementeer deze methode
-            return 0m;
+            decimal totaal = 0;
+
+            foreach (Transaction t in Transactions)
+            {
+                if (t.TransactionDate <= pSelectionDate)
+                {
+                    if (pShareTypes == null || pShareTypes.Contains(t.ShareType))
+                    {
+                        totaal = totaal + (t.NumberShares * t.SharesRate);
+                    }
+                }
+            }
+
+            if (pNumberDecimals != null)
+            {
+                totaal = Math.Round(totaal, (int)pNumberDecimals);
+            }
+
+            return totaal;
         }
         #endregion
 
