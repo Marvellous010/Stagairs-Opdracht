@@ -49,8 +49,11 @@ namespace Emanon_Portfolio.Classes
         // ---------------------------------------------------------------------------------------------------
         public decimal Amount(int? pNumberDecimals = 2)
         {
-            #warning Implementeer deze methode
-            return 0m;
+            decimal result = NumberShares * SharesRate;
+
+            if (pNumberDecimals.HasValue)
+                return Math.Round(d: result, decimals: pNumberDecimals.Value);
+            return result;
         }
         #endregion
 
